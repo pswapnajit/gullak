@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gullak: charge in your currency, get paid from any Solana token</title>
+  <meta name="description" content="Make a payment link in your own currency. Customers pay with whatever Solana token they hold; you receive the exact amount in USDC. Rates from CoinGecko.">
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <a href="/" class="brand"><img src="/icon.png" alt="" width="28" height="28"> Gullak</a>
+  </header>
+
+  <!-- Shop: make a payment link -->
+  <main id="create" hidden>
+    <h1>Get paid in your currency.<br>Customers pay with any token.</h1>
+    <p class="lede">Make a payment link for any amount in rupees, euros, pesos and more. Your customer pays with whatever they hold on Solana. You receive the exact amount in USDC, a digital dollar.</p>
+    <form id="billForm" class="card">
+      <label>Amount
+        <div class="amount">
+          <input id="amount" inputmode="decimal" placeholder="450" autocomplete="off" required>
+          <select id="currency" aria-label="Currency"></select>
+        </div>
+      </label>
+      <p class="rate" id="rateLine">&nbsp;</p>
+      <label>What it's for
+        <input id="label" placeholder="Chai and samosa" maxlength="60">
+      </label>
+      <label>Your Solana wallet, where the money goes
+        <div class="row">
+          <input id="shop" placeholder="Wallet address" autocomplete="off" spellcheck="false" required>
+          <button type="button" class="ghost" id="useWallet">Use my wallet</button>
+        </div>
+      </label>
+      <button type="submit" id="makeLink">Make payment link</button>
+      <p class="error" id="createError"></p>
+    </form>
+    <section class="how">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>You set the price</b> in your own currency. Gullak turns it into USDC at CoinGecko's exchange rate and locks that rate for 24 hours.</li>
+        <li><b>Your customer scans the code</b> with Phantom, Solflare or any Solana Pay wallet, or opens the link in a browser.</li>
+        <li><b>They pay with what they have:</b> USDC, SOL, or another token. Gullak shows what it costs in each, compared with CoinGecko's market price, and only offers tokens that can be swapped at a fair price.</li>
+        <li><b>You get the exact amount</b> in USDC, in one transaction. The page turns green when it lands.</li>
+      </ol>
+      <p class="fine">No sign-up and no fees from Gullak. The customer pays the Solana network fee, usually under one US cent.</p>
+    </section>
+  </main>
+
+  <!-- The bill: what the customer sees, and what the shop watches -->
+  <main id="bill" hidden>
+    <section class="card billcard">
+      <p class="for" id="billLabel"></p>
+      <p class="big" id="billAmount"></p>
+      <p class="sub" id="billUsdc"></p>
+      <p class="status waiting" id="billStatus">Waiting for payment</p>
+    </section>
+
+    <section id="payArea">
+      <div class="card qrcard">
+        <div id="qr" aria-label="Solana Pay QR code"></div>
+        <div>
+          <h2>Scan to pay</h2>
+          <p>Open Phantom, Solflare or any Solana wallet and scan this code. It pays with the best token you hold. Your wallet shows the exact amount before you approve.</p>
+          <p class="fine"><a id="solanaPayLink" href="#">Open in a wallet app</a></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Or pay from this browser</h2>
+        <div class="row">
+          <button id="connect">Connect wallet</button>
+          <button class="ghost" id="previewToggle" type="button">Check a wallet address</button>
+        </div>
+        <form id="previewForm" class="row" hidden>
+          <input id="previewAddress" placeholder="Wallet address" autocomplete="off" spellcheck="false">
+          <button type="submit" class="ghost">See options</button>
+        </form>
+        <p class="fine" id="walletLine"></p>
+        <div id="options"></div>
+        <details id="skippedBox" hidden><summary>Tokens that can't pay this bill</summary><ul id="skipped"></ul></details>
+      </div>
+    </section>
+
+    <section class="card share" id="shareBox">
+      <p>Send this link to your customer, or show them the code.</p>
+      <div class="row"><input id="shareUrl" readonly><button class="ghost" id="copy">Copy</button></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Exchange rates and token prices from <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a></span>
+    <span>Swaps by Jupiter · Payments on Solana</span>
+    <a href="https://github.com/pswapnajit/gullak" target="_blank" rel="noopener">Source</a>
+  </footer>
+  <script src="/vendor/qrcode.js"></script>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

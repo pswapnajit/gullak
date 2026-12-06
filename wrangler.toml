@@ -1,0 +1,17 @@
+name = "gullak"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+run_worker_first = ["/v1/*"]
+not_found_handling = "single-page-application"
+
+[[kv_namespaces]]
+binding = "INVOICES"
+id = "62549d61a6b04154900ac617f70138c8"
+
+[vars]
+COINGECKO_PLAN = "demo"

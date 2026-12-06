@@ -1,0 +1,19 @@
+{
+  "name": "gullak",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test --experimental-transform-types --no-warnings test/*.test.ts"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.98.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "qrcode-generator": "^1.4.4",
+    "wrangler": "^4.171.0"
+  }
+}
