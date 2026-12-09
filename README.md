@@ -2,7 +2,7 @@
 
 **Charge in your own currency. Your customer pays with whatever token they hold on Solana. You get the exact amount in USDC.**
 
-Live: **https://gullak.alibi-line.workers.dev** · Demo video: **https://youtu.be/MNSwOdfgXPM**
+Live: **https://gullak.alibi-line.workers.dev** · Demo video: **https://youtu.be/YvAEjbyhDj4**
 
 A *gullak* is the clay piggy bank found in Indian homes and shops. This one is a payment link for small sellers: a chai stall, a tutor, a freelancer. The seller types "₹450, chai and samosa", gets a link and a QR code, and sends it. The customer may hold SOL, USDT, ZEC or a memecoin rather than USDC. Gullak shows them, in plain words, what paying with each token costs compared with CoinGecko's market price. It then builds a single Solana transaction that swaps just enough and pays the seller exactly 4.85 USDC. The seller's page turns green when the money lands.
 
